@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titre de votre page · Étoile Sportive de Saint-Ferjeux, Besançon</title>
+  <meta name="description" content="Modèle de page libre de l'Étoile Sportive de Saint-Ferjeux : base pour les pages de contenu (mentions légales, compte rendu d'AG, partenaires…).">
+  <link rel="icon" type="image/png" href="brand_assets/Logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Étoile Sportive de Saint-Ferjeux">
+  <meta property="og:title" content="Titre de votre page · Étoile Sportive de Saint-Ferjeux">
+  <meta property="og:description" content="Modèle de page de contenu.">
+  <meta property="og:image" content="assets/photos/club-tournoi-ping.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+  <!-- Chiffres seuls en Public Sans : Atkinson barre ses zéros (« 1Ø0 »), source de confusion -->
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&text=0123456789&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- ===== CONFIG PARTAGÉE (identique sur les 5 pages) — WP : theme.json (palette, typo, espacements) ===== -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            marine: { DEFAULT: '#3A3C64', 900: '#2A2C4E', 950: '#1E1F3A' },
+            bleu:   { DEFAULT: '#4A4C94', 50: '#EFEFF8', 100: '#DFE0F1' },
+            jaune:  { DEFAULT: '#FFF010', vif: '#FFF45C', pale: '#FFFBDD' },
+            lin:    { DEFAULT: '#FBF8F1', fonce: '#F3EEE2' },
+            encre:  { DEFAULT: '#1F2038', doux: '#45465F' },
+            trait:  '#E4DED0',
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            sans: ['"Public Sans"', '"Atkinson Hyperlegible Next"', '"Atkinson Hyperlegible"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          spacing: { section: 'clamp(3.5rem, 7vw, 6rem)' },
+          borderRadius: { card: '1.25rem', blob: '2rem' },
+          boxShadow: {
+            raise: '0 1px 2px rgba(42,44,78,.06), 0 4px 12px -4px rgba(42,44,78,.10)',
+            float: '0 2px 4px rgba(42,44,78,.05), 0 12px 24px -8px rgba(42,44,78,.16), 0 32px 64px -28px rgba(42,44,78,.28)',
+            cta:   '0 1px 0 rgba(255,255,255,.6) inset, 0 2px 4px rgba(58,60,100,.12), 0 10px 22px -10px rgba(58,60,100,.45)',
+          },
+          maxWidth: { prose: '38em' },
+        }
+      }
+    }
+  </script>
+  <!-- ===== STYLES PARTAGÉS (identiques sur les 5 pages) ===== -->
+  <style>
+    :root { --spring: cubic-bezier(.34,1.56,.64,1); --out: cubic-bezier(.16,1,.3,1); }
+    html { font-size: 112.5%; scroll-behavior: smooth; scroll-padding-top: 6rem; } /* 1rem = 18px */
+    body { background: #FBF8F1; color: #1F2038; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, .font-display { font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.03em; line-height: 1.08; }
+    h3 { letter-spacing: -0.02em; line-height: 1.2; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 2.5rem); }
+
+    /* Focus universel : visible sur fond clair comme sur fond sombre */
+    :focus-visible { outline: 3px solid #3A3C64; outline-offset: 3px; box-shadow: 0 0 0 7px #FFF010; border-radius: 6px; }
+    .on-dark :focus-visible { outline-color: #FFF010; box-shadow: 0 0 0 7px #2A2C4E; }
+
+    /* Boutons — seuls transform et opacity sont animés */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.75rem; padding: .7rem 1.35rem; border-radius: 999px; font-weight: 700; line-height: 1.2; text-decoration: none; transition: transform .5s var(--spring); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(.97); transition-duration: .12s; }
+    .btn-primary { background: #FFF010; color: #2A2C4E; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 4px rgba(58,60,100,.12), 0 10px 22px -10px rgba(58,60,100,.45); }
+    .btn-primary:hover { background: #FFF45C; }
+    .btn-primary:active { background: #F2E200; }
+    .btn-outline { border: 2px solid #3A3C64; color: #3A3C64; background: rgba(255,255,255,.5); }
+    .btn-outline:hover { background: #fff; }
+    .btn-outline:active { background: #EFEFF8; }
+    .btn-marine { background: #3A3C64; color: #fff; }
+    .btn-marine:hover { background: #2A2C4E; }
+    .btn-marine:active { background: #1E1F3A; }
+    .btn-ghost-dark { border: 2px solid rgba(255,255,255,.7); color: #fff; }
+    .btn-ghost-dark:hover { background: rgba(255,255,255,.1); }
+    .btn-ghost-dark:active { background: rgba(255,255,255,.18); }
+    .btn svg { transition: transform .5s var(--spring); }
+    .btn:hover svg.nudge, .arrow-link:hover svg { transform: translateX(4px); }
+
+    /* Liens dans le texte : toujours soulignés */
+    .txt-link { color: #4A4C94; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+    .txt-link:hover { color: #2A2C4E; text-decoration-thickness: 3px; }
+    .txt-link:active { color: #1E1F3A; }
+    .on-dark .txt-link { color: #FFF010; }
+    .on-dark .txt-link:hover { color: #FFF45C; }
+    .arrow-link { display: inline-flex; align-self: flex-start; white-space: nowrap; align-items: center; gap: .45rem; min-height: 2.75rem; font-weight: 700; color: #3A3C64; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+    .arrow-link:hover { color: #4A4C94; }
+    .arrow-link:active { opacity: .7; }
+    .arrow-link svg { transition: transform .5s var(--spring); }
+
+    /* Cartes : base → élevé → flottant */
+    .lift { position: relative; transition: transform .55s var(--spring); }
+    .lift::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 2px 4px rgba(42,44,78,.05), 0 12px 24px -8px rgba(42,44,78,.16), 0 32px 64px -28px rgba(42,44,78,.28); opacity: 0; transition: opacity .4s var(--out); }
+    .lift:hover, .lift:focus-within { transform: translateY(-4px); }
+    .lift:hover::after, .lift:focus-within::after { opacity: 1; }
+    .lift:active { transform: translateY(-1px) scale(.995); transition-duration: .15s; }
+    .stretch::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+    .lift:has(.stretch:focus-visible) { outline: 3px solid #3A3C64; outline-offset: 3px; box-shadow: 0 0 0 7px #FFF010; }
+    .stretch:focus-visible { outline: none; box-shadow: none; }
+
+    /* Navigation */
+    .nav-link { position: relative; display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; padding-inline: .6rem; font-weight: 600; color: #1F2038; text-decoration: none; border-radius: 8px; }
+    .nav-link::after { content: ""; position: absolute; left: .6rem; right: .6rem; bottom: .45rem; height: 3px; border-radius: 3px; background: #FFF010; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--out); }
+    .nav-link:hover::after, .nav-link[aria-current="page"]::after, .nav-link[aria-expanded="true"]::after { transform: scaleX(1); }
+    .nav-link:hover { color: #3A3C64; }
+    .nav-link:active { opacity: .7; }
+    .dd-panel { opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden; transition: opacity .25s var(--out), transform .4s var(--spring), visibility 0s .25s; }
+    .dd-open .dd-panel { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .25s var(--out), transform .4s var(--spring), visibility 0s; }
+    .dd-open .dd-chevron { transform: rotate(180deg); }
+    .dd-chevron { transition: transform .4s var(--spring); }
+    .dd-item { display: flex; align-items: center; gap: .85rem; min-height: 3.25rem; padding: .5rem .75rem; border-radius: 12px; text-decoration: none; color: #1F2038; font-weight: 600; transition: transform .4s var(--spring); }
+    .dd-item:hover { background: #FFFBDD; transform: translateX(3px); }
+    .dd-item:active { background: #FFF45C; }
+
+    #mobile-menu { opacity: 0; transform: translateY(-12px); visibility: hidden; transition: opacity .3s var(--out), transform .5s var(--spring), visibility 0s .3s; }
+    #mobile-menu.is-open { opacity: 1; transform: none; visibility: visible; transition: opacity .3s var(--out), transform .5s var(--spring), visibility 0s; }
+    .m-tile { transition: transform .45s var(--spring); }
+    .m-tile:hover { transform: translateY(-2px); background: #FFF45C; }
+    .m-tile:active { transform: scale(.97); }
+
+    /* Modale de connexion (<dialog> natif) */
+    dialog.modal { border: 0; padding: 0; background: transparent; max-width: min(30rem, calc(100vw - 2rem)); width: 100%; }
+    dialog.modal::backdrop { background: rgba(30,31,58,.6); backdrop-filter: blur(3px); }
+    dialog.modal[open] .modal-card { animation: pop .5s var(--spring); }
+    @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+
+    /* Champs */
+    .field { width: 100%; min-height: 2.9rem; padding: .65rem .9rem; border: 2px solid #C9C3B3; border-radius: 12px; background: #fff; color: #1F2038; }
+    .field:hover { border-color: #8E8AA6; }
+    .field:focus-visible { outline: 3px solid #3A3C64; outline-offset: 1px; box-shadow: 0 0 0 6px #FFF010; border-color: #3A3C64; }
+    .field[aria-invalid="true"] { border-color: #B3261E; }
+    .on-dark .field { border-color: transparent; }
+
+    /* Photos : dégradé + calque coloré multiply */
+    .photo { position: relative; overflow: hidden; background: #3A3C64; isolation: isolate; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo .tint { position: absolute; inset: 0; background: #4A4C94; mix-blend-mode: multiply; opacity: .16; pointer-events: none; }
+    .photo .fade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(30,31,58,.5), rgba(30,31,58,0) 42%); pointer-events: none; }
+    .zoom img { transition: transform .9s var(--out); }
+    .lift:hover .zoom img, a:hover > .zoom img { transform: scale(1.04); }
+
+    /* Grain discret — uniquement sur les zones sans texte long */
+    .grain { position: relative; isolation: isolate; }
+    .grain::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .23  0 0 0 0 .24  0 0 0 0 .39  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+    .grain-dark::before { mix-blend-mode: screen; opacity: .35; }
+
+    /* Séparateurs courbes (clin d'œil à la bannière de l'ancien site) */
+    .curve { display: block; width: 100%; height: clamp(36px, 6vw, 88px); }
+
+    /* Puces étoile */
+    .star-list li { position: relative; padding-left: 1.7rem; }
+    .star-list li::before { content: ""; position: absolute; left: 0; top: .42em; width: 1.05rem; height: 1.05rem; background: #3A3C64;
+      clip-path: polygon(50% 0%, 61.8% 35.4%, 98.1% 35.4%, 68.7% 57.3%, 79.4% 91.6%, 50% 70.8%, 20.6% 91.6%, 31.3% 57.3%, 1.9% 35.4%, 38.2% 35.4%); }
+    .on-dark .star-list li::before { background: #FFF010; }
+
+    /* Cadre « photo d'archive à fournir » */
+    .archive { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; aspect-ratio: 4/3; padding: 1.5rem; border-radius: 1.25rem; border: 2px dashed #CFC6B0; text-align: center; color: #45465F; line-height: 1.5;
+      background: repeating-linear-gradient(135deg, #F7F2E6 0 14px, #F2ECDD 14px 28px); }
+    .archive strong { color: #3A3C64; }
+
+    /* Contenu libre (page libre) — WP : styles des blocs dans theme.json */
+    .contenu > p, .contenu > ul { margin-top: 1rem; }
+    .contenu h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 800; color: #3A3C64; margin: .3rem 0 .25rem; }
+    .contenu h3 { font-size: 1.5rem; font-weight: 800; color: #3A3C64; margin: .3rem 0 .25rem; }
+    .contenu .star-list { display: grid; gap: .6rem; }
+    .contenu blockquote { margin: .5rem 0 0; padding: 1.5rem 1.75rem; border-left: 6px solid #FFF010; background: #FFFBDD; border-radius: 0 1.25rem 1.25rem 0; }
+    .contenu blockquote p { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; color: #3A3C64; }
+    .contenu blockquote cite { display: block; margin-top: .75rem; font-style: normal; font-weight: 700; color: #45465F; }
+    .contenu .encadre { margin-top: .5rem; padding: 1.5rem; border-radius: 1.25rem; background: #FFFBDD; border: 1px solid #E4DED0; }
+    .contenu .encadre p + p { margin-top: .5rem; }
+    .wp-tag { display: table; margin: 3rem 0 .6rem; padding: .15rem .6rem; border-radius: 6px; background: #EFEFF8; color: #4A4C94; font-size: .85rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .contenu > .wp-tag:first-child { margin-top: 0; }
+
+    /* Apparitions au scroll */
+    html.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--out), transform 1s var(--out); transition-delay: calc(var(--i, 0) * 90ms); }
+    html.js [data-reveal].in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
+    }
+    .sr-only:focus { position: static; width: auto; height: auto; clip: auto; }
+  </style>
+</head>
+<body class="font-sans text-base">
+
+<!-- Bibliothèque d'icônes (WP : icônes SVG du thème) -->
+<svg width="0" height="0" class="hidden" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 100 100"><path fill="currentColor" d="M50 2l11.8 36.2h38.1L69.1 60.6 80.9 96.8 50 74.4 19.1 96.8 30.9 60.6.1 38.2h38.1z"/></symbol>
+    <symbol id="i-gym" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></g></symbol>
+    <symbol id="i-marche" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20h19L15 9.5l-3.4 5L9 11z"/><circle cx="17.5" cy="5" r="1.8"/></g></symbol>
+    <symbol id="i-tennis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"/></g></symbol>
+    <symbol id="i-ping" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M14.7 14.7l5.3 5.3"/><circle cx="19" cy="5" r="1.7"/></g></symbol>
+    <symbol id="i-theatre" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4h10v6a5 5 0 0 1-10 0z"/><path d="M13.5 8.5h7v5.5a5 5 0 0 1-8.6 3.5"/><path d="M6.5 8h.01M10.5 8h.01M6.8 12a2.5 2.5 0 0 0 3.4 0M16 12h.01M19 12h.01"/></g></symbol>
+    <symbol id="i-colo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20L12 5l9.5 15z"/><path d="M9.5 20l2.5-5 2.5 5M12 5V2.5l3 1.2-3 1.2"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14a6.5 6.5 0 0 1 3.5 6"/></g></symbol>
+    <symbol id="i-cook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13h18M7 6.5c0-1.5 1-1.5 1-3M12 6.5c0-1.5 1-1.5 1-3M17 6.5c0-1.5 1-1.5 1-3"/></g></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5V12l2-5h12l2 5v4.5M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".5" fill="currentColor"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
+<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] btn btn-primary">Aller au contenu</a>
+
+<!-- ================= HEADER (identique sur les 5 pages) — WP : partie de modèle « En-tête » + bloc Navigation ================= -->
+<header class="sticky top-0 z-40 bg-lin border-b border-trait shadow-[0_6px_20px_-14px_rgba(42,44,78,.35)]">
+  <div class="wrap flex items-center justify-between gap-4 h-[4.6rem]">
+    <a href="index.html" class="shrink-0 rounded-lg" aria-label="Étoile Sportive de Saint-Ferjeux, retour à l'accueil">
+      <img src="brand_assets/Logo.png" alt="Logo de l'Étoile Saint-Ferjeux, association sportive et culturelle" width="1456" height="920" class="h-[4rem] w-auto mix-blend-multiply">
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden xl:block">
+      <ul class="flex items-center gap-1">
+        <li><a class="nav-link" href="#" title="Page à venir">L'association</a></li>
+        <li class="relative" data-dropdown>
+          <button type="button" class="nav-link" aria-expanded="false" aria-controls="dd-activites">Activités
+            <svg class="dd-chevron w-4 h-4" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[34rem]">
+            <div id="dd-activites" class="dd-panel rounded-card bg-white border border-trait shadow-float p-3 grid grid-cols-2 gap-1">
+              <a class="dd-item" href="#" title="Page à venir"><span class="grid place-items-center w-10 h-10 rounded-full bg-jaune text-marine shrink-0"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-gym"/></svg></span>Gym &amp; Fitness</a>
+              <a class="dd-item" href="#" title="Page à venir"><span class="grid place-items-center w-10 h-10 rounded-full bg-jaune text-marine shrink-0"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-marche"/></svg></span>Groupe Marche</a>
+              <a class="dd-item" href="tennis.html"><span class="grid place-items-center w-10 h-10 rounded-full bg-jaune text-marine shrink-0"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-tennis"/></svg></span>Tennis</a>
+              <a class="dd-item" href="tennis-de-table.html"><span class="grid place-items-center w-10 h-10 rounded-full bg-jaune text-marine shrink-0"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-ping"/></svg></span>Tennis de table</a>
+              <a class="dd-item" href="#" title="Page à venir"><span class="grid place-items-center w-10 h-10 rounded-full bg-jaune text-marine shrink-0"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-theatre"/></svg></span>Théâtre</a>
+              <a class="dd-item" href="#" title="Page à venir"><span class="grid place-items-center w-10 h-10 rounded-full bg-jaune text-marine shrink-0"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-colo"/></svg></span>Colonie de Noël-Cerneux</a>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#" title="Page à venir">Agenda</a></li>
+        <li><a class="nav-link" href="salle-jantet.html">Salle Jantet</a></li>
+        <li><a class="nav-link" href="adherer.html">Adhérer</a></li>
+        <li><a class="nav-link" href="#" title="Page à venir">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button type="button" class="btn btn-outline hidden sm:inline-flex !px-4" data-open-login>
+        <svg class="w-5 h-5" aria-hidden="true"><use href="#i-lock"/></svg>Espace adhérents
+      </button>
+      <a href="adherer.html" class="btn btn-primary hidden sm:inline-flex">Adhérer</a>
+      <button type="button" id="menu-open" class="btn btn-marine xl:hidden !px-4" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="w-6 h-6" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Menu mobile plein écran — WP : bloc Navigation (overlay) -->
+<div id="mobile-menu" class="fixed inset-0 z-50 bg-lin overflow-y-auto" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="wrap flex items-center justify-between h-[4.6rem] border-b border-trait">
+    <img src="brand_assets/Logo.png" alt="" width="1456" height="920" class="h-[4rem] w-auto mix-blend-multiply">
+    <button type="button" id="menu-close" class="btn btn-marine !px-4"><svg class="w-6 h-6" aria-hidden="true"><use href="#i-close"/></svg><span>Fermer</span></button>
+  </div>
+  <div class="wrap py-8">
+    <p class="font-display font-bold text-xl text-marine mb-4">Nos 6 activités</p>
+    <ul class="grid grid-cols-2 gap-3">
+      <li><a class="m-tile flex flex-col gap-2 p-4 rounded-card bg-jaune text-marine font-bold min-h-[6rem]" href="#" title="Page à venir"><svg class="w-7 h-7" aria-hidden="true"><use href="#i-gym"/></svg>Gym &amp; Fitness</a></li>
+      <li><a class="m-tile flex flex-col gap-2 p-4 rounded-card bg-jaune text-marine font-bold min-h-[6rem]" href="#" title="Page à venir"><svg class="w-7 h-7" aria-hidden="true"><use href="#i-marche"/></svg>Groupe Marche</a></li>
+      <li><a class="m-tile flex flex-col gap-2 p-4 rounded-card bg-jaune text-marine font-bold min-h-[6rem]" href="tennis.html"><svg class="w-7 h-7" aria-hidden="true"><use href="#i-tennis"/></svg>Tennis</a></li>
+      <li><a class="m-tile flex flex-col gap-2 p-4 rounded-card bg-jaune text-marine font-bold min-h-[6rem]" href="tennis-de-table.html"><svg class="w-7 h-7" aria-hidden="true"><use href="#i-ping"/></svg>Tennis de table</a></li>
+      <li><a class="m-tile flex flex-col gap-2 p-4 rounded-card bg-jaune text-marine font-bold min-h-[6rem]" href="#" title="Page à venir"><svg class="w-7 h-7" aria-hidden="true"><use href="#i-theatre"/></svg>Théâtre</a></li>
+      <li><a class="m-tile flex flex-col gap-2 p-4 rounded-card bg-jaune text-marine font-bold min-h-[6rem]" href="#" title="Page à venir"><svg class="w-7 h-7" aria-hidden="true"><use href="#i-colo"/></svg>Colonie</a></li>
+    </ul>
+    <ul class="mt-8 divide-y divide-trait border-y border-trait text-lg font-semibold">
+      <li><a class="flex items-center justify-between min-h-[3.4rem] arrow-link !no-underline" href="#" title="Page à venir">L'association<svg class="w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="flex items-center justify-between min-h-[3.4rem] arrow-link !no-underline" href="#" title="Page à venir">Agenda<svg class="w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="flex items-center justify-between min-h-[3.4rem] arrow-link !no-underline" href="salle-jantet.html">Salle Jantet<svg class="w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="flex items-center justify-between min-h-[3.4rem] arrow-link !no-underline" href="#" title="Page à venir">Contact<svg class="w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+    <div class="mt-8 grid gap-3">
+      <a href="adherer.html" class="btn btn-primary w-full">Adhérer</a>
+      <button type="button" class="btn btn-outline w-full" data-open-login><svg class="w-5 h-5" aria-hidden="true"><use href="#i-lock"/></svg>Espace adhérents</button>
+    </div>
+  </div>
+</div>
+
+<main id="contenu">
+  <!-- ================= MODÈLE DE PAGE LIBRE — WP : modèle de page « Page » (titre + contenu libre en blocs Gutenberg) =================
+       Cette page sert de base pour toutes les pages de contenu : mentions légales, compte rendu d'AG, partenaires, règlement intérieur…
+       Chaque bloc ci-dessous correspond à un bloc natif de l'éditeur WordPress. -->
+
+  <!-- En-tête de page — WP : partie de modèle « En-tête de page » (titre + chapeau automatiques) -->
+  <section class="relative overflow-hidden grain" aria-labelledby="titre-page">
+    <div aria-hidden="true" class="absolute inset-0 -z-20" style="background:
+      radial-gradient(44rem 28rem at 90% 10%, rgba(255,240,16,.26), transparent 60%),
+      radial-gradient(30rem 22rem at 0% 100%, rgba(74,76,148,.09), transparent 65%), #FBF8F1;"></div>
+    <svg aria-hidden="true" class="hidden md:block absolute -z-10 text-jaune w-[30rem] h-[30rem] -right-24 -top-28 rotate-[-9deg] opacity-70"><use href="#i-star"/></svg>
+    <div class="wrap pt-8 pb-12 lg:pt-10 lg:pb-16">
+      <nav aria-label="Fil d'Ariane" class="text-[1rem]">
+        <ol class="flex flex-wrap items-center gap-x-2 text-encre-doux">
+          <li><a href="index.html" class="txt-link">Accueil</a></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page" class="font-semibold text-marine">Titre de votre page</li>
+        </ol>
+      </nav>
+      <div class="mt-10 max-w-3xl" data-reveal>
+        <h1 id="titre-page" class="text-5xl sm:text-6xl font-extrabold text-marine">Titre de votre page</h1>
+        <p class="mt-5 text-xl sm:text-2xl font-display font-semibold text-encre tracking-[-0.01em] leading-snug">Un chapeau de une ou deux phrases qui résume le contenu de la page.</p>
+      </div>
+    </div>
+    <svg class="curve relative text-white -mb-px" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 100V64C260 26 560 14 860 38c240 19 420 30 580 14v48z"/></svg>
+  </section>
+
+  <section class="bg-white pb-section">
+    <div class="wrap">
+      <!-- Bandeau d'explication (à retirer dans WordPress) -->
+      <aside class="max-w-[46rem] mx-auto rounded-card border-2 border-dashed border-bleu/40 bg-bleu-50 p-5 sm:p-6 flex gap-4" aria-label="À propos de ce modèle">
+        <span class="grid place-items-center w-11 h-11 shrink-0 rounded-full bg-marine text-jaune"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-star"/></svg></span>
+        <div>
+          <p class="font-bold text-marine">Modèle de page libre</p>
+          <p class="mt-1 text-encre-doux">Cette page montre les blocs que vous pourrez assembler dans WordPress pour créer vos propres pages&nbsp;: mentions légales, compte rendu d'assemblée générale, partenaires, règlement intérieur… Remplacez les textes et les images, supprimez les blocs inutiles, ajoutez-en d'autres.</p>
+        </div>
+      </aside>
+
+      <div class="contenu max-w-[46rem] mx-auto mt-14">
+
+        <span class="wp-tag">Bloc Titre (H2) + Paragraphe</span>
+        <h2>Un titre de partie</h2>
+        <p>Votre texte ici. Écrivez des phrases courtes et des paragraphes aérés&nbsp;: c'est plus facile à lire, sur ordinateur comme sur téléphone. Vous pouvez mettre un mot en <strong>gras</strong> pour l'importance, ou ajouter <a href="index.html" class="txt-link">un lien vers une autre page</a>.</p>
+        <p>Un deuxième paragraphe pour continuer votre propos. L'interligne et la taille du texte sont réglés pour rester lisibles par tous.</p>
+
+        <span class="wp-tag">Bloc Image + légende</span>
+        <figure>
+          <div class="photo rounded-card aspect-[16/9] shadow-raise">
+            <img src="assets/photos/club-tournoi-ping.jpg" alt="Exemple d'image : le tournoi de tennis de table de l'Étoile">
+            <span class="tint"></span>
+          </div>
+          <figcaption class="mt-3 text-[1rem] text-encre-doux">Légende de l'image&nbsp;: décrivez ce que l'on voit, ou citez l'auteur de la photo.</figcaption>
+        </figure>
+
+        <span class="wp-tag">Bloc Titre (H3) + Liste</span>
+        <h3>Un sous-titre</h3>
+        <ul class="star-list">
+          <li>Premier point de votre liste</li>
+          <li>Deuxième point, qui peut tenir sur plusieurs lignes si besoin&nbsp;: le texte reste aligné.</li>
+          <li>Troisième point</li>
+        </ul>
+
+        <span class="wp-tag">Bloc Citation</span>
+        <blockquote>
+          <p>«&nbsp;Une phrase marquante, le témoignage d'un adhérent ou un mot du président.&nbsp;»</p>
+          <cite>Prénom Nom, fonction</cite>
+        </blockquote>
+
+        <span class="wp-tag">Bloc Encadré (Groupe)</span>
+        <div class="encadre">
+          <p class="font-bold text-marine flex items-center gap-2"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-star"/></svg>À retenir</p>
+          <p>Une information importante à mettre en avant&nbsp;: une date limite, un changement d'horaire, un document à fournir.</p>
+        </div>
+
+        <span class="wp-tag">Bloc Colonnes (image + texte)</span>
+        <div class="grid sm:grid-cols-2 gap-6 items-center">
+          <div class="photo rounded-card aspect-[4/3] shadow-raise">
+            <img src="assets/photos/club-salle-gym.jpg" alt="Exemple d'image : la salle de gym de l'Étoile">
+            <span class="tint"></span>
+          </div>
+          <div>
+            <h3 class="!mt-0">Texte à côté d'une image</h3>
+            <p>Pratique pour présenter un lieu, une personne ou un partenaire. Sur téléphone, l'image passe au-dessus du texte.</p>
+          </div>
+        </div>
+
+        <span class="wp-tag">Bloc Tableau</span>
+        <div class="overflow-x-auto rounded-card border border-trait">
+          <table class="w-full text-left">
+            <caption class="sr-only">Exemple de tableau</caption>
+            <thead class="bg-marine text-white">
+              <tr><th scope="col" class="px-4 py-3 font-bold">Colonne 1</th><th scope="col" class="px-4 py-3 font-bold">Colonne 2</th><th scope="col" class="px-4 py-3 font-bold">Colonne 3</th></tr>
+            </thead>
+            <tbody class="divide-y divide-trait">
+              <tr><td class="px-4 py-3">Donnée</td><td class="px-4 py-3">Donnée</td><td class="px-4 py-3">Donnée</td></tr>
+              <tr class="bg-lin"><td class="px-4 py-3">Donnée</td><td class="px-4 py-3">Donnée</td><td class="px-4 py-3">Donnée</td></tr>
+              <tr><td class="px-4 py-3">Donnée</td><td class="px-4 py-3">Donnée</td><td class="px-4 py-3">Donnée</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <span class="wp-tag">Bloc Fichier (téléchargement)</span>
+        <a href="#" title="Exemple : aucun fichier dans la maquette" class="lift flex items-center gap-4 p-4 sm:p-5 rounded-card bg-lin border border-trait shadow-raise no-underline">
+          <span class="grid place-items-center w-12 h-12 shrink-0 rounded-[0.9rem] bg-jaune text-marine"><svg class="w-6 h-6" aria-hidden="true"><use href="#i-download"/></svg></span>
+          <span class="flex-1 min-w-0"><strong class="block text-marine">Nom du document</strong><span class="text-encre-doux text-[1rem]">PDF · taille du fichier</span></span>
+          <span class="font-bold text-marine underline decoration-2 underline-offset-4">Télécharger</span>
+        </a>
+
+        <span class="wp-tag">Bloc Séparateur</span>
+        <div class="flex items-center gap-4 py-4" role="separator" aria-hidden="true">
+          <span class="h-[2px] flex-1 bg-trait"></span><svg class="w-6 h-6 text-jaune"><use href="#i-star"/></svg><span class="h-[2px] flex-1 bg-trait"></span>
+        </div>
+
+        <span class="wp-tag">Bloc Boutons</span>
+        <div class="flex flex-wrap gap-3">
+          <a href="#" title="Exemple de bouton" class="btn btn-primary">Bouton principal<svg class="nudge w-5 h-5" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="#" title="Exemple de bouton" class="btn btn-outline">Bouton secondaire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER (identique sur les 5 pages) — WP : partie de modèle « Pied de page » ================= -->
+<footer class="bg-marine-950 text-white on-dark relative">
+  <svg class="curve text-white" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v30C1160 92 820 100 500 62 290 38 130 34 0 46z"/></svg>
+  <div class="wrap pt-10 pb-10 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr]">
+    <div>
+      <a href="index.html" class="inline-block rounded-xl bg-white p-2.5 shadow-raise" aria-label="Retour à l'accueil">
+        <img src="brand_assets/Logo.png" alt="Logo de l'Étoile Saint-Ferjeux" width="1456" height="920" class="h-16 w-auto">
+      </a>
+      <p class="mt-5 text-white/90 max-w-[22rem]">Association sportive et culturelle à Besançon depuis 1910.</p>
+      <address class="not-italic mt-4 flex gap-2 text-white/90"><svg class="w-5 h-5 mt-1 shrink-0 text-jaune" aria-hidden="true"><use href="#i-pin"/></svg>Rue des Sapins<br>25000 Besançon</address>
+      <a href="#" title="Page à venir" class="txt-link inline-flex items-center gap-2 mt-3 min-h-[2.75rem]"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-mail"/></svg>Nous contacter</a>
+      <div class="mt-4 flex gap-3">
+        <a href="https://www.facebook.com/etoilesportivebesancon" target="_blank" rel="noopener" class="btn btn-ghost-dark !p-0 w-12 h-12" aria-label="Facebook de l'Étoile (nouvel onglet)"><svg class="w-6 h-6" aria-hidden="true"><use href="#i-fb"/></svg></a>
+        <a href="#" title="Compte Instagram à confirmer" class="btn btn-ghost-dark !p-0 w-12 h-12" aria-label="Instagram (compte à confirmer)"><svg class="w-6 h-6" aria-hidden="true"><use href="#i-ig"/></svg></a>
+      </div>
+    </div>
+    <nav aria-label="Activités">
+      <h2 class="font-display text-xl font-bold text-jaune tracking-[-0.01em]">Activités</h2>
+      <ul class="mt-4 space-y-1">
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="#" title="Page à venir">Gym &amp; Fitness</a></li>
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="#" title="Page à venir">Groupe Marche</a></li>
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="tennis.html">Tennis</a></li>
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="tennis-de-table.html">Tennis de table</a></li>
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="#" title="Page à venir">Théâtre</a></li>
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="#" title="Page à venir">Colonie de Noël-Cerneux</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="L'association">
+      <h2 class="font-display text-xl font-bold text-jaune tracking-[-0.01em]">L'association</h2>
+      <ul class="mt-4 space-y-1">
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="salle-jantet.html">Salle Jantet</a></li>
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="adherer.html">Adhérer</a></li>
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="#" title="Page à venir">Agenda</a></li>
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="notre-histoire.html">Notre histoire</a></li>
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="page-libre.html">Modèle de page libre</a></li>
+        <li><a class="txt-link !text-white hover:!text-jaune inline-flex min-h-[2.4rem] items-center" href="#" title="Page à venir">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="font-display text-xl font-bold text-jaune tracking-[-0.01em]">La lettre ÉTOIL'info</h2>
+      <p class="mt-4 text-white/90">Recevez les nouvelles de l'association par e-mail, quelques fois par an.</p>
+      <!-- WP : plugin newsletter (MailPoet / Brevo) -->
+      <form class="mt-4" data-newsletter novalidate>
+        <label for="nl-email" class="block font-semibold">Votre adresse e-mail</label>
+        <div class="mt-2 flex flex-col gap-3 items-start">
+          <input id="nl-email" name="email" type="email" autocomplete="email" class="field" placeholder="prenom.nom@exemple.fr" aria-describedby="nl-msg">
+          <button type="submit" class="btn btn-primary shrink-0">S'inscrire</button>
+        </div>
+        <p id="nl-msg" class="mt-2 min-h-[1.7em] text-[1rem]" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-white/15">
+    <div class="wrap py-5 flex flex-col sm:flex-row gap-3 sm:items-center justify-between text-[1rem] text-white/85">
+      <p>© 2026 Étoile Sportive de Saint-Ferjeux</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-1">
+        <li><a class="txt-link !text-white/90 hover:!text-jaune inline-flex min-h-[2.75rem] items-center" href="#" title="Page à venir">Mentions légales</a></li>
+        <li><a class="txt-link !text-white/90 hover:!text-jaune inline-flex min-h-[2.75rem] items-center" href="#" title="Page à venir">Confidentialité</a></li>
+        <li><a class="txt-link !text-white/90 hover:!text-jaune inline-flex min-h-[2.75rem] items-center" href="#" title="Page à venir">Plan du site</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MODALE ESPACE ADHÉRENTS (simulée) — WP : espace membres (Ultimate Member / MemberPress) + commentaires réservés ================= -->
+<dialog id="login" class="modal" aria-labelledby="login-title">
+  <div class="modal-card rounded-blob bg-white shadow-float p-7 sm:p-9 relative">
+    <button type="button" class="btn btn-outline !p-0 w-11 h-11 absolute right-4 top-4" data-close-login aria-label="Fermer"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <span class="grid place-items-center w-14 h-14 rounded-full bg-jaune text-marine"><svg class="w-7 h-7" aria-hidden="true"><use href="#i-lock"/></svg></span>
+    <h2 id="login-title" class="mt-4 text-3xl font-extrabold text-marine">Espace adhérents</h2>
+    <p class="mt-1 text-encre-doux">Connectez-vous pour lire et commenter les actualités de vos sections.</p>
+    <form id="login-form" class="mt-6 grid gap-5" novalidate>
+      <div class="grid gap-2">
+        <label for="login-email" class="font-semibold">Adresse e-mail</label>
+        <input id="login-email" type="email" autocomplete="email" class="field" aria-describedby="login-email-err" required>
+        <p id="login-email-err" class="text-[#B3261E] font-semibold text-[1rem] hidden"></p>
+      </div>
+      <div class="grid gap-2">
+        <div class="flex justify-between items-baseline gap-3">
+          <label for="login-pass" class="font-semibold">Mot de passe</label>
+          <a href="#" class="txt-link text-[1rem]" title="Page à venir">Mot de passe oublié&nbsp;?</a>
+        </div>
+        <input id="login-pass" type="password" autocomplete="current-password" class="field" aria-describedby="login-pass-err" required>
+        <p id="login-pass-err" class="text-[#B3261E] font-semibold text-[1rem] hidden"></p>
+      </div>
+      <button type="submit" class="btn btn-marine w-full text-lg">Se connecter</button>
+      <p id="login-msg" class="text-center text-marine font-semibold empty:hidden" aria-live="polite"></p>
+    </form>
+    <p class="mt-6 pt-5 border-t border-trait text-center">Pas encore adhérent&nbsp;? <a href="adherer.html" class="txt-link font-bold">Adhérer</a></p>
+  </div>
+</dialog>
+
+<!-- ================= SCRIPTS PARTAGÉS (identiques sur les 5 pages) ================= -->
+<script>
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+
+  /* Apparitions au scroll — tout est affiché d'emblée pour les captures automatiques et si le mouvement est réduit */
+  const items = document.querySelectorAll('[data-reveal]');
+  if (navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach((el) => io.observe(el));
+  }
+
+  /* Menu déroulant « Activités » */
+  document.querySelectorAll('[data-dropdown]').forEach((dd) => {
+    const btn = dd.querySelector('button');
+    const set = (open) => { dd.classList.toggle('dd-open', open); btn.setAttribute('aria-expanded', open); };
+    const canHover = () => matchMedia('(hover: hover)').matches;
+    let byHover = false; // ouvert au survol : le clic suivant ne doit pas le refermer
+    btn.addEventListener('click', () => {
+      if (byHover) { byHover = false; set(true); return; }
+      set(!dd.classList.contains('dd-open'));
+    });
+    dd.addEventListener('mouseenter', () => { if (canHover() && !dd.classList.contains('dd-open')) { byHover = true; set(true); } });
+    dd.addEventListener('mouseleave', () => { if (canHover()) { byHover = false; set(false); } });
+    dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dd.classList.contains('dd-open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!dd.contains(e.target)) set(false); });
+  });
+
+  /* Menu mobile plein écran */
+  const menu = document.getElementById('mobile-menu');
+  const openBtn = document.getElementById('menu-open');
+  const closeBtn = document.getElementById('menu-close');
+  const setMenu = (open) => {
+    menu.classList.toggle('is-open', open);
+    openBtn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    (open ? closeBtn : openBtn).focus();
+  };
+  openBtn.addEventListener('click', () => setMenu(true));
+  closeBtn.addEventListener('click', () => setMenu(false));
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  /* Espace adhérents (connexion simulée) */
+  const dlg = document.getElementById('login');
+  document.querySelectorAll('[data-open-login]').forEach((b) => b.addEventListener('click', () => {
+    if (menu.classList.contains('is-open')) setMenu(false);
+    dlg.showModal();
+  }));
+  dlg.querySelector('[data-close-login]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  const showErr = (input, msg) => {
+    const err = document.getElementById(input.getAttribute('aria-describedby'));
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    err.textContent = msg; err.classList.toggle('hidden', !msg);
+    return !msg;
+  };
+  document.getElementById('login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('login-email');
+    const pass = document.getElementById('login-pass');
+    const okE = showErr(email, !email.value.trim() ? 'Saisissez votre adresse e-mail.' : !email.checkValidity() ? 'Cette adresse e-mail ne semble pas valide (exemple : prenom.nom@exemple.fr).' : '');
+    const okP = showErr(pass, !pass.value ? 'Saisissez votre mot de passe.' : '');
+    const msg = document.getElementById('login-msg');
+    msg.textContent = '';
+    if (!okE) { email.focus(); return; }
+    if (!okP) { pass.focus(); return; }
+    msg.textContent = 'Connexion simulée : dans la maquette, aucun compte n\'est vérifié.';
+  });
+
+  /* Lettre d'info (simulée) */
+  document.querySelectorAll('[data-newsletter]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = f.querySelector('input');
+    const msg = f.querySelector('[aria-live]');
+    if (!input.value.trim() || !input.checkValidity()) {
+      input.setAttribute('aria-invalid', 'true');
+      msg.textContent = 'Saisissez une adresse e-mail valide.';
+      input.focus();
+    } else {
+      input.setAttribute('aria-invalid', 'false');
+      msg.textContent = 'Merci ! Inscription simulée : aucune donnée n\'est envoyée.';
+      f.reset();
+    }
+  }));
+})();
+</script>
+</body>
+</html>
